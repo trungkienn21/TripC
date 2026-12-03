@@ -47,8 +47,8 @@ else:
 # dùng mới từ 12/2026) thì bỏ qua, đổi sang model khác. Danh sách theo
 # Google (12/2026): gemini-3.8-flash và gemini-3.5-flash-lite là 2 model
 # Flash ổn định, đều có gói miễn phí.
-MODELS = ["gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-3.8-flash"]
-RETRY_DELAYS = [5, 15]  # giây, chờ giữa các lần thử lại cùng một model
+MODELS = ["gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.8-flash"]
+RETRY_DELAYS = [2, 5]  # giây, chờ giữa các lần thử lại cùng một model
 
 
 def _api_url(model):

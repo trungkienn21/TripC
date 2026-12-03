@@ -61,7 +61,7 @@ else:
     MP4_DIR = r"K:\Tripc\MP4"
 
 CREATE_URL = "https://tripc.vn/tripc-select/create"
-PAUSE_BETWEEN_VIDEOS = 30  # giây nghỉ giữa 2 video
+PAUSE_BETWEEN_VIDEOS = 7  # giây nghỉ giữa 2 video
 MAX_CONSECUTIVE_FAILURES = 3
 
 EMPTY = "(chưa có)"
@@ -445,18 +445,23 @@ def ensure_logged_in(page, wait_seconds=300):
 # ---------- các bước đăng ----------
 
 def _click_text(page, texts, role="button", timeout=10000):
-    """Bấm nút theo chữ hiển thị, thử lần lượt các chữ trong danh sách.
+    """Bấm nút theo chữ hiển thị, kiểm tra song song các chữ trong danh sách.
 
     Trả về chữ đã bấm được, hoặc None nếu không thấy nút nào.
     """
-    for text in texts:
-        try:
-            el = page.get_by_role(role, name=text, exact=True)
-            el.wait_for(state="visible", timeout=timeout)
-            el.click()
-            return text
-        except Exception:
-            continue
+    deadline = time.time() + timeout / 1000.0
+    while time.time() < deadline:
+        _dismiss_notice(page, timeout=200)
+        for text in texts:
+            try:
+                el = page.get_by_role(role, name=text, exact=True).first
+                if el.count() > 0 and el.is_visible():
+                    el.scroll_into_view_if_needed(timeout=1500)
+                    el.click()
+                    return text
+            except Exception:
+                continue
+        page.wait_for_timeout(250)
     return None
 
 
@@ -499,34 +504,35 @@ def step1_select_video(page, job):
         print("  ... đang vào trang tạo Tripc ...", flush=True)
         page.goto(CREATE_URL, wait_until="domcontentloaded")
         print("  ... đã vào trang tạo.", flush=True)
-        page.wait_for_timeout(1500)
-    _dismiss_notice(page, timeout=2000)
+        page.wait_for_timeout(800)
+    _dismiss_notice(page, timeout=1200)
 
     # Đợi trang tải xong danh sách chiến dịch hoặc hiện ô tải video (tối đa 20s).
     for _ in range(20):
-        _dismiss_notice(page, timeout=300)
+        _dismiss_notice(page, timeout=250)
         if _create_page_ready(page):
             break
-        page.wait_for_timeout(1000)
-
-    clicked = _click_text(page, ["Join this campaign",
-                                 "Tham gia chiến dịch này",
-                                 "Tham gia chiến dịch"], timeout=5000)
-    if clicked:
-        print(f"  ... đã bấm '{clicked}'")
-        page.wait_for_timeout(2000)
-    _dismiss_notice(page, timeout=800)
+        page.wait_for_timeout(500)
 
     file_inputs = page.locator("input[type=file]")
-    for _ in range(15):
-        if file_inputs.count() > 0:
-            break
-        page.wait_for_timeout(1000)
+    if file_inputs.count() == 0:
+        clicked = _click_text(page, ["Join this campaign",
+                                     "Tham gia chiến dịch này",
+                                     "Tham gia chiến dịch"], timeout=5000)
+        if clicked:
+            print(f"  ... đã bấm '{clicked}'")
+            page.wait_for_timeout(800)
+        _dismiss_notice(page, timeout=500)
+
+        for _ in range(30):
+            if file_inputs.count() > 0:
+                break
+            page.wait_for_timeout(500)
     if file_inputs.count() == 0:
         raise RuntimeError("Không tìm thấy ô tải video trên trang tạo.")
     file_inputs.first.set_input_files(job["video_path"])
     print(f"  ... đã chọn video {job['video']}")
-    page.wait_for_timeout(3000)
+    page.wait_for_timeout(1200)
 
 
 def _find_first_visible(page, locators, timeout=15000):
@@ -541,7 +547,7 @@ def _find_first_visible(page, locators, timeout=15000):
                     return el
             except Exception:
                 continue
-        page.wait_for_timeout(400)
+        page.wait_for_timeout(250)
     return None
 
 
@@ -550,7 +556,7 @@ def step2_location(page, job):
     if not job["dia_diem"]:
         raise RuntimeError("Video này chưa có địa điểm — điền tay trong "
                            "giao diện rồi bấm Tiếp tục trước khi đăng.")
-    _dismiss_notice(page, timeout=800)
+    _dismiss_notice(page, timeout=500)
     search_locators = [
         page.get_by_placeholder(ph)
         for ph in ("Tìm kiếm địa điểm", "Search location",
@@ -567,28 +573,25 @@ def step2_location(page, job):
         raise RuntimeError("Không tìm thấy ô tìm kiếm địa điểm ở Bước 2.")
     search.click()
     search.fill(job["dia_diem"])
-    page.wait_for_timeout(2500)
+    page.wait_for_timeout(800)
     # Kết quả hiện dưới ô tìm kiếm — chọn kết quả trên cùng.
-    picked = None
-    for sel in ["[role='option']", "[role='listbox'] >> *",
-                ".pac-item", f"text={job['dia_diem']}"]:
-        try:
-            el = page.locator(sel).first
-            el.wait_for(state="visible", timeout=5000)
-            el.click()
-            picked = sel
-            break
-        except Exception:
-            continue
-    if not picked:
+    option_locators = [
+        page.locator("[role='option']"),
+        page.locator("[role='listbox'] >> *"),
+        page.locator(".pac-item"),
+        page.get_by_text(job["dia_diem"]),
+    ]
+    picked_el = _find_first_visible(page, option_locators, timeout=4500)
+    if picked_el is None:
         # Dự phòng: bấm mũi tên xuống + Enter để chọn kết quả đầu tiên.
         search.press("ArrowDown")
-        page.wait_for_timeout(500)
+        page.wait_for_timeout(300)
         search.press("Enter")
         print("  ... đã chọn kết quả tìm kiếm đầu tiên (phím mũi tên)")
     else:
+        picked_el.click()
         print(f"  ... đã chọn địa điểm: {job['dia_diem']}")
-    page.wait_for_timeout(1500)
+    page.wait_for_timeout(500)
     if not _click_text(page, ["Tiếp tục", "Continue", "Next"]):
         raise RuntimeError("Không tìm thấy nút Tiếp tục ở bước Gắn Vị trí.")
 
@@ -674,7 +677,7 @@ def step3_details(page, job):
             "trang TripC có đang để ngôn ngữ Tiếng Việt không."
         )
     print(f"  ... đã chọn danh mục: {picked_cat}")
-    page.wait_for_timeout(1500)
+    page.wait_for_timeout(600)
     for detail in job["loai_chi_tiet"] + job["loai_khac"]:
         if _click_detail_chip(page, detail):
             print(f"  ... đã chọn loại chi tiết: {detail}")
@@ -736,7 +739,7 @@ def step3_details(page, job):
                             add_loc.wait_for(state="visible", timeout=3000)
                             add_loc.click()
                             clicked_add = True
-                            page.wait_for_timeout(600)
+                            page.wait_for_timeout(300)
                             break
                     except Exception:
                         continue
@@ -746,11 +749,11 @@ def step3_details(page, job):
             box.wait_for(state="visible", timeout=5000)
             box.fill(tag)
             box.press("Enter")
-            page.wait_for_timeout(500)
+            page.wait_for_timeout(200)
             print(f"  ... đã thêm hashtag: {tag}")
         except Exception:
             print(f"  ... (cảnh báo) không thêm được hashtag: {tag}")
-    page.wait_for_timeout(1000)
+    page.wait_for_timeout(400)
     if not _click_text(page, ["Tiếp tục", "Continue", "Next"]):
         raise RuntimeError("Không tìm thấy nút Tiếp tục ở bước Thêm Chi tiết.")
 
@@ -759,7 +762,7 @@ def step4_post(page, job, dry_run=False):
     """Bước 4/4 Chia Sẻ & Kiếm Tiền: kiểm tra xem trước rồi bấm Đăng."""
     preview = page.get_by_text(job["dia_diem"][:40])
     try:
-        preview.first.wait_for(state="visible", timeout=10000)
+        preview.first.wait_for(state="visible", timeout=6000)
         print("  ... màn hình xem trước hiện đúng địa điểm")
     except Exception:
         print("  ... (cảnh báo) không thấy tên địa điểm ở màn hình xem trước")
@@ -770,7 +773,7 @@ def step4_post(page, job, dry_run=False):
     if not clicked:
         raise RuntimeError("Không tìm thấy nút Đăng & Kiếm Tcent.")
     print(f"  ... đã bấm {clicked}, chờ xác nhận ...")
-    page.wait_for_timeout(5000)
+    page.wait_for_timeout(3000)
     return True
 
 

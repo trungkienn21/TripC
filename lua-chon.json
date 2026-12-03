@@ -21,7 +21,7 @@
     "mo_ta": "Pho Thung Na Da Lat - Traditional Vietnamese Pho 📍 Address: Phu Thinh, Phu Son, Lam Ha, Lam Dong, Vietnam. 💰 Price range: VND 35,000-60,000/person. 🍲 Description: Pho Thung Na Da Lat offers a unique dining experience set against the charming backdrop of Da Lat's lush countryside. Savor steaming bowls of traditional Vietnamese pho with rich, flavorful broth made from locally sourced ingredients in a cozy, rustic atmosphere.",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Phở"
+      "Mì Quảng"
     ],
     "loai_khac": [],
     "gia_thue_tu": "",
@@ -43,7 +43,7 @@
     "video": "Pho Lau Bo Gia Lam.mp4",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Phở"
+      "Mì Quảng"
     ],
     "loai_khac": []
   },
@@ -51,7 +51,62 @@
     "video": "Pho An Da Lat.mp4",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Phở"
+      "Mì Quảng"
+    ],
+    "loai_khac": []
+  },
+  "lau ga la e tao ngo da lat.mp4": {
+    "video": "lau ga la e tao ngo da lat.mp4",
+    "mo_ta": "Lau Ga La E Tao Ngo - Famous Chicken Hotpot 📍 Address: 30 Chu Van An Street, Da Lat, Lam Dong, Vietnam. 💰 Price range: VND 200,000-300,000/person. 🍲 Description: Lau Ga La E Tao Ngo is a legendary spot in Da Lat known for its comforting chicken hotpot infused with pungent é leaves, bamboo shoots, and mushrooms. The steaming, peppery broth is the ultimate cure for the city's chilly mountain weather, drawing both locals and tourists alike.",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Mì Quảng"
+    ],
+    "loai_khac": [],
+    "gia_thue_tu": "",
+    "gia_thue_don_vi": "/ngày",
+    "trong_tu_ngay": "",
+    "gia_tu": "200000",
+    "duong_dan_dat_cho": "",
+    "giam_gia": false,
+    "hashtag": [
+      "#LauGaLaE",
+      "#TaoNgoDaLat",
+      "#DaLatFood",
+      "#DaLatTravel",
+      "#VietnamFood"
+    ],
+    "dia_diem": "30 Chu Van An Street, Da Lat, Lam Dong, Vietnam"
+  },
+  "Tiem com Hoi Do Da Lat.mp4": {
+    "video": "Tiem com Hoi Do Da Lat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Mì Quảng"
+    ],
+    "loai_khac": []
+  },
+  "Banh uot long ga Trang Da Lat.mp4": {
+    "video": "Banh uot long ga Trang Da Lat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Mì Quảng"
+    ],
+    "loai_khac": []
+  },
+  "Banh can Le Da Lat.mp4": {
+    "video": "Banh can Le Da Lat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Mì Quảng"
+    ],
+    "loai_khac": []
+  },
+  "tiem nuong xom leo Da Lat.mp4": {
+    "video": "tiem nuong xom leo Da Lat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Mì Quảng"
     ],
     "loai_khac": []
   }
