@@ -11,7 +11,8 @@ Bộ công cụ hỗ trợ **tra cứu thông tin địa điểm tự động b�
          │
          ▼
   [2] python gemini.py
-         │  -> Tự tra cứu địa chỉ, mô tả tiếng Anh, giá từ, hashtag
+         │  -> Tra cứu địa chỉ thật trên Google Maps (Playwright chạy ẩn)
+         │  -> Gửi tên quán + địa chỉ cho Gemini viết mô tả tiếng Anh, giá từ, hashtag
          │  -> Ghi vào danh-sach-video.md & thêm vào hang-doi-dang.md
          ▼
   [3] python tripc_tool_ui.py
@@ -30,7 +31,7 @@ Bộ công cụ hỗ trợ **tra cứu thông tin địa điểm tự động b�
 | File / Thư mục | Chức năng |
 | --- | --- |
 | `MP4/` | Thư mục chứa các file `.mp4` cần đăng. **Tên file nên đặt theo đúng tên quán/địa điểm** để `gemini.py` tra cứu chính xác. |
-| `gemini.py` | Gọi Gemini API để tìm địa chỉ (có số nhà), mô tả tiếng Anh, giá thấp nhất và 4–5 hashtag từ tên file video. |
+| `gemini.py` | Tra cứu địa chỉ thật trên Google Maps (qua Playwright chạy ẩn), rồi gọi Gemini API viết mô tả tiếng Anh, giá thấp nhất và 4–5 hashtag. |
 | `gemini_key.txt` | File chứa Gemini API Key (1 dòng duy nhất, tự tạo trên từng máy; đã được `.gitignore` loại trừ). |
 | `tripc_tool_ui.py` | Giao diện Tkinter tái hiện Bước 3/4 của TripC để bạn chọn danh mục, loại chi tiết, chỉnh sửa và lưu vào `lua-chon.json`. |
 | `uploader.py` | Script Playwright tự động mở Chrome/Chromium và đăng từng video trong hàng đợi lên `tripc.vn/tripc-select/create`. |
@@ -97,7 +98,7 @@ Copy các file `.mp4` vào thư mục `MP4/`.
 
 ---
 
-### Bước 2: Tra cứu thông tin bằng Gemini (`gemini.py`)
+### Bước 2: Tra cứu địa chỉ Google Maps & viết mô tả bằng Gemini (`gemini.py`)
 
 Chạy:
 ```bash
@@ -109,10 +110,11 @@ python gemini.py "Banh can Le Da Lat.mp4"
 ```
 
 **Cơ chế hoạt động:**
+- Tự mở Google Maps chạy ẩn (qua Playwright) để lấy **tên quán + địa chỉ thật**; nếu Google Maps không tìm ra (hoặc máy chưa cài Playwright), tự dự phòng bằng Gemini.
+- Gửi tên quán + địa chỉ vừa lấy được cho Gemini viết mô tả tiếng Anh, khoảng giá và 4–5 hashtag.
 - Chỉ tra cứu những video chưa có đủ thông tin (địa chỉ có số nhà + mô tả) trong `danh-sach-video.md`.
 - Tự động thêm tên video vào `hang-doi-dang.md` nếu chưa có.
 - Thứ tự model trong `MODELS`: `gemini-3.5-flash-lite` -> `gemini-flash-latest` -> `gemini-3.8-flash`. Nếu model đang dùng bị quá tải (`503`/`429`), script tự chờ ngắn (`[2, 5]` giây) rồi chuyển sang model kế tiếp.
-- Nếu địa điểm không có số nhà hoặc Gemini không chắc chắn, script bỏ trống phần địa chỉ/mô tả để bạn tự bổ sung tay trong giao diện.
 
 ---
 

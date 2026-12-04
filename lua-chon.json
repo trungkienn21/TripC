@@ -21,7 +21,7 @@
     "mo_ta": "Pho Thung Na Da Lat - Traditional Vietnamese Pho 📍 Address: Phu Thinh, Phu Son, Lam Ha, Lam Dong, Vietnam. 💰 Price range: VND 35,000-60,000/person. 🍲 Description: Pho Thung Na Da Lat offers a unique dining experience set against the charming backdrop of Da Lat's lush countryside. Savor steaming bowls of traditional Vietnamese pho with rich, flavorful broth made from locally sourced ingredients in a cozy, rustic atmosphere.",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Mì Quảng"
+      "Món Mexico"
     ],
     "loai_khac": [],
     "gia_thue_tu": "",
@@ -43,7 +43,7 @@
     "video": "Pho Lau Bo Gia Lam.mp4",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Mì Quảng"
+      "Món Mexico"
     ],
     "loai_khac": []
   },
@@ -51,7 +51,7 @@
     "video": "Pho An Da Lat.mp4",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Mì Quảng"
+      "Món Mexico"
     ],
     "loai_khac": []
   },
@@ -88,17 +88,32 @@
   },
   "Banh uot long ga Trang Da Lat.mp4": {
     "video": "Banh uot long ga Trang Da Lat.mp4",
+    "mo_ta": "Banh uot long ga Trang Da Lat - Famous Chicken Wet Rice Paper 📍 Address: 15F Tang Bat Ho Street, Da Lat, Lam Dong, Vietnam. 💰 Price range: VND 30,000-55,000/person. 🍲 Description: Banh uot long ga Trang is a legendary culinary stop in Da Lat known for its unique combination of soft steamed rice paper, tender chicken, and flavorful chicken offal. Served with a sweet and sour fish sauce and fresh herbs, this comforting dish offers a distinctly local and unforgettable flavor. The cozy and bustling eatery is always packed with food lovers seeking an authentic taste of the misty city.",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Mì Quảng"
+      "Món Mexico"
     ],
-    "loai_khac": []
+    "loai_khac": [],
+    "gia_thue_tu": "",
+    "gia_thue_don_vi": "/ngày",
+    "trong_tu_ngay": "",
+    "gia_tu": "30000",
+    "duong_dan_dat_cho": "",
+    "giam_gia": false,
+    "hashtag": [
+      "#BanhUotLongGa",
+      "#TrangDaLat",
+      "#DaLatFood",
+      "#DiscoverDaLat",
+      "#Tripcvn"
+    ],
+    "dia_diem": "15F Tang Bat Ho Street, Da Lat, Lam Dong, Vietnam"
   },
   "Banh can Le Da Lat.mp4": {
     "video": "Banh can Le Da Lat.mp4",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Mì Quảng"
+      "Món Mexico"
     ],
     "loai_khac": []
   },
@@ -106,7 +121,72 @@
     "video": "tiem nuong xom leo Da Lat.mp4",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Mì Quảng"
+      "Món Mexico"
+    ],
+    "loai_khac": []
+  },
+  "V cafe and restaurant Đà Lạt.mp4": {
+    "video": "V cafe and restaurant Đà Lạt.mp4",
+    "mo_ta": "",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Mexico"
+    ],
+    "loai_khac": [],
+    "gia_thue_tu": "",
+    "gia_thue_don_vi": "/ngày",
+    "trong_tu_ngay": "",
+    "gia_tu": "",
+    "duong_dan_dat_cho": "",
+    "giam_gia": false,
+    "hashtag": [],
+    "dia_diem": ""
+  },
+  "Tacos station 2 Da Lat.mp4": {
+    "video": "Tacos station 2 Da Lat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Mexico"
+    ],
+    "loai_khac": []
+  },
+  "Tacos nhà LABUBU Đà Lạt.mp4": {
+    "video": "Tacos nhà LABUBU Đà Lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Mexico"
+    ],
+    "loai_khac": []
+  },
+  "Tacos Station Da Lat.mp4": {
+    "video": "Tacos Station Da Lat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Mexico"
+    ],
+    "loai_khac": []
+  },
+  "Tacos Nhà Nhỏ Đà Lạt.mp4": {
+    "video": "Tacos Nhà Nhỏ Đà Lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Mexico"
+    ],
+    "loai_khac": []
+  },
+  "Moto.Laurie cafe & Bistro DaLat.mp4": {
+    "video": "Moto.Laurie cafe & Bistro DaLat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Mexico"
+    ],
+    "loai_khac": []
+  },
+  "Blue Parrot Mexican Grill Đà Lạt.mp4": {
+    "video": "Blue Parrot Mexican Grill Đà Lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Mexico"
     ],
     "loai_khac": []
   }

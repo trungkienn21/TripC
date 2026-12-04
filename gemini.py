@@ -5,14 +5,15 @@ Module Gemini — tra cứu thông tin tiệm theo tên file video (Tool auto-up
 
 Luồng:
   1. Quét thư mục MP4, lấy tên từng video (tên file = tên tiệm).
-  2. Gửi tên tiệm cho Gemini API, tra cứu: địa chỉ, mô tả tiếng Anh,
-     khoảng giá, 4-5 hashtag tiếng Anh.
+  2. Tra cứu địa chỉ thật trên Google Maps (qua Playwright chạy ẩn), sau đó
+     gửi tên tiệm + địa chỉ đó cho Gemini API để viết mô tả tiếng Anh,
+     khoảng giá và 4-5 hashtag tiếng Anh (nếu Google Maps không tìm thấy
+     hoặc máy chưa cài Playwright thì tự dự phòng bằng Gemini).
   3. Ghi kết quả vào danh-sach-video.md, thêm tên video vào
      hang-doi-dang.md (nếu chưa có).
 
 API key đọc từ gemini_key.txt (cùng thư mục, một dòng duy nhất).
-Không hardcode key trong file này. Chỉ dùng thư viện chuẩn của Python
-(urllib + json) nên không cần cài thêm gì.
+Không hardcode key trong file này.
 
 Chạy:
   python gemini.py                 # tra cứu mọi video chưa có thông tin
@@ -25,6 +26,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -81,7 +83,186 @@ address with a street number, set "found" to false — never return a vague
 area-level address without a street number (e.g. only ward/commune names).
 """
 
+PROMPT_WITH_MAPS_TEMPLATE = """You are helping fill in details for a travel video post on Tripc.vn.
+The video file is named "{shop}".
+Google Maps found this exact place:
+- Place name: "{maps_name}"
+- Verified address: "{maps_address}"
+
+Reply ONLY with a JSON object (no markdown fences, no extra text) with these keys:
+{{
+  "found": true,
+  "shop_name": "Full shop name - short tagline (e.g. YAM - ChiangMai in DaLat - Thai Restaurant)",
+  "address": "{maps_address}",
+  "price_range": "Price range in VND, e.g. VND 49,000-399,000/person (menu price range). Empty string if unknown.",
+  "description": "2-3 sentences in English about the place: atmosphere, cuisine or specialties.",
+  "hashtags": ["#Tag1", "#Tag2", "#Tag3", "#Tag4", "#Tag5"]
+}}
+Rules:
+- Keep the verified address accurate (do not invent or change the street number or street name).
+- 4-5 short English hashtags, no spaces inside a hashtag.
+"""
+
 EMPTY = "(chưa có)"
+
+
+# ---------- tra địa chỉ từ Google Maps ----------
+
+class MapsLookup:
+    """Tra cứu địa chỉ thật trên Google Maps bằng Playwright (chạy ẩn)."""
+
+    def __init__(self):
+        self._pw = None
+        self._browser = None
+        self._context = None
+        self._page = None
+        self.available = True
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self.close()
+
+    def _ensure_page(self):
+        if self._page is not None and not self._page.is_closed():
+            return self._page
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.available = False
+            return None
+        try:
+            self._pw = sync_playwright().start()
+            launch_args = [
+                "--disable-blink-features=AutomationControlled",
+                "--lang=en-US",
+            ]
+            for kwargs in (
+                {"channel": "chrome", "headless": True, "args": launch_args},
+                {"headless": True, "args": launch_args},
+            ):
+                try:
+                    self._browser = self._pw.chromium.launch(**kwargs)
+                    break
+                except Exception:
+                    continue
+            if self._browser is None:
+                self.available = False
+                self.close()
+                return None
+            self._context = self._browser.new_context(
+                locale="en-US",
+                viewport={"width": 1280, "height": 900},
+            )
+            self._page = self._context.new_page()
+            return self._page
+        except Exception:
+            self.available = False
+            self.close()
+            return None
+
+    def close(self):
+        for obj in (self._context, self._browser, self._pw):
+            if obj is not None:
+                try:
+                    obj.close() if hasattr(obj, "close") else obj.stop()
+                except Exception:
+                    pass
+        self._page = None
+        self._context = None
+        self._browser = None
+        self._pw = None
+
+    @staticmethod
+    def _dismiss_consent(page):
+        for text in ("Accept all", "Reject all", "I agree", "Tôi đồng ý"):
+            try:
+                btn = page.get_by_role("button", name=text).first
+                if btn.count() > 0 and btn.is_visible():
+                    btn.click()
+                    page.wait_for_timeout(800)
+                    return
+            except Exception:
+                continue
+
+    @staticmethod
+    def _extract_place(page):
+        addr_btn = page.locator("button[data-item-id='address']").first
+        if addr_btn.count() == 0 or not addr_btn.is_visible():
+            return None
+        address = ""
+        try:
+            inner = addr_btn.locator(".Io6YTe").first
+            if inner.count() > 0:
+                address = (inner.inner_text() or "").strip()
+        except Exception:
+            pass
+        if not address:
+            try:
+                aria = addr_btn.get_attribute("aria-label") or ""
+                address = re.sub(r"^(Address|Địa chỉ)\s*:\s*", "", aria,
+                                 flags=re.I).strip()
+            except Exception:
+                pass
+        if not address:
+            return None
+
+        name = ""
+        for sel in ("h1.DUwDvf", "div[role='main'] h1"):
+            try:
+                h1 = page.locator(sel).first
+                if h1.count() > 0 and h1.is_visible():
+                    name = (h1.inner_text() or "").strip()
+                    if name:
+                        break
+            except Exception:
+                continue
+        return {"name": name, "address": address}
+
+    def lookup(self, shop_name):
+        """Tìm tên quán trên Google Maps, trả về {'name', 'address'} hoặc None."""
+        if not self.available:
+            return None
+        page = self._ensure_page()
+        if page is None:
+            return None
+
+        url = ("https://www.google.com/maps/search/"
+               f"{urllib.parse.quote_plus(shop_name)}?hl=en")
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=20000)
+        except Exception:
+            return None
+
+        deadline = time.time() + 12.0
+        clicked_first = False
+        while time.time() < deadline:
+            self._dismiss_consent(page)
+            place = self._extract_place(page)
+            if place:
+                return place
+            if not clicked_first:
+                for sel in ("a.hfpxzc", "[role='feed'] a[href*='/maps/place/']"):
+                    try:
+                        first_res = page.locator(sel).first
+                        if first_res.count() > 0 and first_res.is_visible():
+                            first_res.click()
+                            clicked_first = True
+                            page.wait_for_timeout(1200)
+                            break
+                    except Exception:
+                        continue
+            try:
+                no_res = page.get_by_text(
+                    re.compile(r"can't find|no results found|không tìm thấy", re.I)
+                ).first
+                if no_res.count() > 0 and no_res.is_visible():
+                    return None
+            except Exception:
+                pass
+            page.wait_for_timeout(500)
+        return self._extract_place(page)
 
 
 # ---------- đọc key ----------
@@ -134,12 +315,21 @@ def _request_once(api_key, model, body):
         raise RuntimeError(f"Không gọi được Gemini API: {e.reason}")
 
 
-def call_gemini(api_key, shop_name):
+def call_gemini(api_key, shop_name, maps_info=None):
     """Tra cứu một tiệm, trả về dict JSON của Gemini.
 
-    Model chính quá tải (503) thì tự thử lại, rồi đổi sang model khác.
+    Nếu đã có địa chỉ từ Google Maps (maps_info), gửi kèm cho Gemini chỉ
+    để viết mô tả, giá và hashtag. Model chính quá tải thì thử lại rồi
+    đổi sang model khác.
     """
-    prompt = PROMPT_TEMPLATE.format(shop=shop_name)
+    if maps_info and maps_info.get("address"):
+        prompt = PROMPT_WITH_MAPS_TEMPLATE.format(
+            shop=shop_name,
+            maps_name=maps_info.get("name") or shop_name,
+            maps_address=maps_info["address"],
+        )
+    else:
+        prompt = PROMPT_TEMPLATE.format(shop=shop_name)
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -377,29 +567,45 @@ def has_info(name):
 
 # ---------- chạy chính ----------
 
-def process_one(api_key, name, force=False):
+def process_one(api_key, name, force=False, maps_lookup=None):
     """Tra cứu một video. Trả về (ok, message)."""
     if not force and has_info(name):
         return True, f"Bỏ qua {name} (đã có đủ thông tin)"
     shop = os.path.splitext(name)[0]
-    info = call_gemini(api_key, shop)
-    if not info.get("found", True):
+
+    maps_info = None
+    if maps_lookup is not None:
+        print(f"  ... đang tra địa chỉ trên Google Maps: {shop} ...")
+        maps_info = maps_lookup.lookup(shop)
+        if maps_info and maps_info.get("address"):
+            label = maps_info.get("name") or shop
+            print(f"  ... Google Maps: {label} | {maps_info['address']}")
+        else:
+            print("  ... Google Maps không tìm thấy địa chỉ, thử hỏi Gemini ...")
+
+    info = call_gemini(api_key, shop, maps_info=maps_info)
+    if maps_info and maps_info.get("address"):
+        info["found"] = True
+        info["address"] = maps_info["address"]
+    elif not info.get("found", True):
         ensure_video_entry(name)
         ensure_in_queue(name)
         return True, (f"Không tìm thấy tiệm '{shop}' — đã thêm video vào "
                       "hàng đợi, điền tay địa điểm/mô tả trong giao diện")
-    if not has_house_number(info.get("address", "")):
+    elif not has_house_number(info.get("address", "")):
         clear_address(name)
         ensure_video_entry(name)
         ensure_in_queue(name)
         return True, (f"Địa chỉ của '{shop}' không có số nhà — đã bỏ qua, "
                       "điền tay địa chỉ trong giao diện")
+
     update_video_entry(name, info)
     ensure_in_queue(name)
     address = info.get("address", "").strip()
     price = extract_lowest_price(info.get("price_range", ""))
     extra = f" | Giá từ: {price} VND" if price else ""
-    return True, f"Xong {name}: {address}{extra}"
+    note = "" if has_house_number(address) else " (lưu ý: chưa thấy số nhà)"
+    return True, f"Xong {name}: {address}{extra}{note}"
 
 
 def main(argv):
@@ -421,17 +627,19 @@ def main(argv):
     if not targets:
         print("Không có video .mp4 nào để tra cứu.")
         return 0
-    print(f"Tra cứu {len(targets)} video bằng Gemini...")
+    print(f"Tra cứu {len(targets)} video (Google Maps lấy địa chỉ + Gemini viết mô tả)...")
     failed = 0
-    for name in targets:
-        try:
-            ok, msg = process_one(api_key, name, force=force)
-            print(f"[{'OK' if ok else 'LỖI'}] {msg}")
-            if not ok:
+    with MapsLookup() as maps_lookup:
+        for name in targets:
+            try:
+                ok, msg = process_one(api_key, name, force=force,
+                                      maps_lookup=maps_lookup)
+                print(f"[{'OK' if ok else 'LỖI'}] {msg}")
+                if not ok:
+                    failed += 1
+            except RuntimeError as e:
                 failed += 1
-        except RuntimeError as e:
-            failed += 1
-            print(f"[LỖI] {name}: {e}")
+                print(f"[LỖI] {name}: {e}")
     print(f"Hoàn tất: {len(targets) - failed}/{len(targets)} video xong.")
     return 1 if failed else 0
 
