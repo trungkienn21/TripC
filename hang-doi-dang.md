@@ -17,6 +17,41 @@ Quy tắc: tool lấy video theo thứ tự trong file này để đăng; đăng
 
 
 
+
+
+
+
+
+
+
+
+- May sushi take away dalat.mp4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - Banh uot long ga Trang Da Lat.mp4
 
 - Banh can Le Da Lat.mp4

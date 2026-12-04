@@ -21,7 +21,7 @@
     "mo_ta": "Pho Thung Na Da Lat - Traditional Vietnamese Pho 📍 Address: Phu Thinh, Phu Son, Lam Ha, Lam Dong, Vietnam. 💰 Price range: VND 35,000-60,000/person. 🍲 Description: Pho Thung Na Da Lat offers a unique dining experience set against the charming backdrop of Da Lat's lush countryside. Savor steaming bowls of traditional Vietnamese pho with rich, flavorful broth made from locally sourced ingredients in a cozy, rustic atmosphere.",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Món Mexico"
+      "Ramen"
     ],
     "loai_khac": [],
     "gia_thue_tu": "",
@@ -43,7 +43,7 @@
     "video": "Pho Lau Bo Gia Lam.mp4",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Món Mexico"
+      "Ramen"
     ],
     "loai_khac": []
   },
@@ -51,7 +51,7 @@
     "video": "Pho An Da Lat.mp4",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Món Mexico"
+      "Ramen"
     ],
     "loai_khac": []
   },
@@ -91,7 +91,7 @@
     "mo_ta": "Banh uot long ga Trang Da Lat - Famous Chicken Wet Rice Paper 📍 Address: 15F Tang Bat Ho Street, Da Lat, Lam Dong, Vietnam. 💰 Price range: VND 30,000-55,000/person. 🍲 Description: Banh uot long ga Trang is a legendary culinary stop in Da Lat known for its unique combination of soft steamed rice paper, tender chicken, and flavorful chicken offal. Served with a sweet and sour fish sauce and fresh herbs, this comforting dish offers a distinctly local and unforgettable flavor. The cozy and bustling eatery is always packed with food lovers seeking an authentic taste of the misty city.",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Món Mexico"
+      "Ramen"
     ],
     "loai_khac": [],
     "gia_thue_tu": "",
@@ -113,7 +113,7 @@
     "video": "Banh can Le Da Lat.mp4",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Món Mexico"
+      "Ramen"
     ],
     "loai_khac": []
   },
@@ -121,7 +121,7 @@
     "video": "tiem nuong xom leo Da Lat.mp4",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Món Mexico"
+      "Ramen"
     ],
     "loai_khac": []
   },
@@ -187,6 +187,338 @@
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
       "Món Mexico"
+    ],
+    "loai_khac": []
+  },
+  "vị cuisine đà lạt.mp4": {
+    "video": "vị cuisine đà lạt.mp4",
+    "mo_ta": "Vị Cuisine Đà Lạt - Cozy Culinary Experience 📍 Address: 64 Huyền Trân Công Chúa, Cam Ly - Đà Lạt, Lâm Đồng, Vietnam. 💰 Price range: VND 150,000-300,000/person. 🍲 Description: Vị Cuisine Đà Lạt offers a warm and inviting atmosphere surrounded by the peaceful charm of the misty city. The restaurant specializes in delightful local dishes and refined Vietnamese cuisine crafted with fresh ingredients.",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Âu"
+    ],
+    "loai_khac": [],
+    "gia_thue_tu": "",
+    "gia_thue_don_vi": "/ngày",
+    "trong_tu_ngay": "",
+    "gia_tu": "150000",
+    "duong_dan_dat_cho": "",
+    "giam_gia": false,
+    "hashtag": [
+      "#ViCuisineDaLat",
+      "#DaLatFood",
+      "#TraCuDalat",
+      "#DaLatDining",
+      "#ExploreDaLat"
+    ],
+    "dia_diem": "64 Huyền Trân Công Chúa, Cam Ly - Đà Lạt, Lâm Đồng, Vietnam"
+  },
+  "the village pizza Đà Lạt.mp4": {
+    "video": "the village pizza Đà Lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Âu"
+    ],
+    "loai_khac": []
+  },
+  "the tasty house đà lạt.mp4": {
+    "video": "the tasty house đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Âu"
+    ],
+    "loai_khac": []
+  },
+  "primavera đà lạt.mp4": {
+    "video": "primavera đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Âu"
+    ],
+    "loai_khac": []
+  },
+  "một buổi thơm đà lạt.mp4": {
+    "video": "một buổi thơm đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Âu"
+    ],
+    "loai_khac": []
+  },
+  "hap hap pizza đà lạt.mp4": {
+    "video": "hap hap pizza đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Âu"
+    ],
+    "loai_khac": []
+  },
+  "cardinal bistro đà lạt.mp4": {
+    "video": "cardinal bistro đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Âu"
+    ],
+    "loai_khac": []
+  },
+  "aldente đà lạt.mp4": {
+    "video": "aldente đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Âu"
+    ],
+    "loai_khac": []
+  },
+  "Phủi steak Đà Lạt.mp4": {
+    "video": "Phủi steak Đà Lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Âu"
+    ],
+    "loai_khac": []
+  },
+  "Gemination Dalat.mp4": {
+    "video": "Gemination Dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Món Âu"
+    ],
+    "loai_khac": []
+  },
+  "rackie burger dalat.mp4": {
+    "video": "rackie burger dalat.mp4",
+    "mo_ta": "RackieBurger - Delicious Burger Spot in DaLat 📍 Address: 2 Huyền Trân Công Chúa, Cam Ly - Đà Lạt, Lâm Đồng, Vietnam. 💰 Price range: VND 50,000-150,000/person. 🍲 Description: RackieBurger in DaLat offers a cozy and inviting atmosphere perfect for a casual hangout with friends and family. Enjoy a variety of juicy, expertly crafted burgers made with fresh local ingredients and flavorful sauces. It is a must-visit spot for fast-food lovers exploring the charming mountain city.",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Burger"
+    ],
+    "loai_khac": [],
+    "gia_thue_tu": "",
+    "gia_thue_don_vi": "/ngày",
+    "trong_tu_ngay": "",
+    "gia_tu": "50000",
+    "duong_dan_dat_cho": "",
+    "giam_gia": false,
+    "hashtag": [
+      "#RackieBurger",
+      "#DaLatFood",
+      "#DaLatEats",
+      "#VietnamFood",
+      "#TripcVn"
+    ],
+    "dia_diem": "2 Huyền Trân Công Chúa, Cam Ly - Đà Lạt, Lâm Đồng, Vietnam"
+  },
+  "moto laurie cafe & bistro.mp4": {
+    "video": "moto laurie cafe & bistro.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Burger"
+    ],
+    "loai_khac": []
+  },
+  "gourment buger dalat.mp4": {
+    "video": "gourment buger dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Burger"
+    ],
+    "loai_khac": []
+  },
+  "cháy! Burger & dining dalat.mp4": {
+    "video": "cháy! Burger & dining dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Burger"
+    ],
+    "loai_khac": []
+  },
+  "aussie burger dalat.mp4": {
+    "video": "aussie burger dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Burger"
+    ],
+    "loai_khac": []
+  },
+  "Da Lat peace bistro .mp4": {
+    "video": "Da Lat peace bistro .mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Burger"
+    ],
+    "loai_khac": []
+  },
+  "sushi đừng sợ quán đà lạt.mp4": {
+    "video": "sushi đừng sợ quán đà lạt.mp4",
+    "mo_ta": "Sushi Đừng Sợ - Japanese Restaurant in DaLat 📍 Address: 10 Đường Nguyễn Thượng Hiền, Cam Ly - Đà Lạt, Lâm Đồng 66000, Vietnam. 💰 Price range: VND 50,000-200,000/person. 🍲 Description: Sushi Đừng Sợ offers a cozy and inviting atmosphere nestled in the cool weather of DaLat. The restaurant specializes in fresh, beautifully crafted sushi and traditional Japanese dishes that delight both locals and travelers.",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Sushi"
+    ],
+    "loai_khac": [],
+    "gia_thue_tu": "",
+    "gia_thue_don_vi": "/ngày",
+    "trong_tu_ngay": "",
+    "gia_tu": "50000",
+    "duong_dan_dat_cho": "",
+    "giam_gia": false,
+    "hashtag": [
+      "#SushiĐừngSợ",
+      "#DaLatFood",
+      "#DaLatTravel",
+      "#JapaneseCuisine",
+      "#Tripcvn"
+    ],
+    "dia_diem": "10 Đường Nguyễn Thượng Hiền, Cam Ly - Đà Lạt, Lâm Đồng 66000, Vietnam"
+  },
+  "sushi kyoto dalat.mp4": {
+    "video": "sushi kyoto dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Sushi"
+    ],
+    "loai_khac": []
+  },
+  "izakaya turo dalat.mp4": {
+    "video": "izakaya turo dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Sushi"
+    ],
+    "loai_khac": []
+  },
+  "isushi dalat.mp4": {
+    "video": "isushi dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Sushi"
+    ],
+    "loai_khac": []
+  },
+  "hana sushi & izakaya dalat.mp4": {
+    "video": "hana sushi & izakaya dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Sushi"
+    ],
+    "loai_khac": []
+  },
+  "furin sushi dalat.mp4": {
+    "video": "furin sushi dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Sushi"
+    ],
+    "loai_khac": []
+  },
+  "fujiya sushi dalat.mp4": {
+    "video": "fujiya sushi dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Sushi"
+    ],
+    "loai_khac": []
+  },
+  "ame cuisine dalat sushi tacos.mp4": {
+    "video": "ame cuisine dalat sushi tacos.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Sushi"
+    ],
+    "loai_khac": []
+  },
+  "May sushi take away dalat.mp4": {
+    "video": "May sushi take away dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Ramen"
+    ],
+    "loai_khac": []
+  },
+  "yatai douro ramen dalat.mp4": {
+    "video": "yatai douro ramen dalat.mp4",
+    "mo_ta": "Yatai Douro Ramen Đà Lạt - Japanese Ramen Street Food 📍 Address: 16 Đường Ánh Sáng, Xuân Hương - Đà Lạt, Lâm Đồng 66122, Vietnam. 💰 Price range: VND 50,000-150,000/person. 🍲 Description: Experience an authentic Japanese street food vibe right in the heart of Da Lat at Yatai Douro Ramen. Enjoy a cozy, atmospheric setting while savoring bowls of rich, flavorful ramen and classic Japanese side dishes.",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Ramen"
+    ],
+    "loai_khac": [],
+    "gia_thue_tu": "",
+    "gia_thue_don_vi": "/ngày",
+    "trong_tu_ngay": "",
+    "gia_tu": "50000",
+    "duong_dan_dat_cho": "",
+    "giam_gia": false,
+    "hashtag": [
+      "#YataiDouroRamen",
+      "#RamenDalat",
+      "#DalatFood",
+      "#DiscoverDalat",
+      "#Tripc"
+    ],
+    "dia_diem": "16 Đường Ánh Sáng, Xuân Hương - Đà Lạt, Lâm Đồng 66122, Vietnam"
+  },
+  "umami yatai dalat.mp4": {
+    "video": "umami yatai dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Ramen"
+    ],
+    "loai_khac": []
+  },
+  "tantanmen dalat.mp4": {
+    "video": "tantanmen dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Ramen"
+    ],
+    "loai_khac": []
+  },
+  "sora ramen dalat.mp4": {
+    "video": "sora ramen dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Ramen"
+    ],
+    "loai_khac": []
+  },
+  "oodles of noodles dalat.mp4": {
+    "video": "oodles of noodles dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Ramen"
+    ],
+    "loai_khac": []
+  },
+  "kiyo. ramen dalat.mp4": {
+    "video": "kiyo. ramen dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Ramen"
+    ],
+    "loai_khac": []
+  },
+  "kiri wari dalat.mp4": {
+    "video": "kiri wari dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Ramen"
+    ],
+    "loai_khac": []
+  },
+  "kaki ramen dalat.mp4": {
+    "video": "kaki ramen dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Ramen"
+    ],
+    "loai_khac": []
+  },
+  "chisai ramen dalat.mp4": {
+    "video": "chisai ramen dalat.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Ramen"
     ],
     "loai_khac": []
   }
