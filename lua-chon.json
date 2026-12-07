@@ -21,7 +21,7 @@
     "mo_ta": "Pho Thung Na Da Lat - Traditional Vietnamese Pho 📍 Address: Phu Thinh, Phu Son, Lam Ha, Lam Dong, Vietnam. 💰 Price range: VND 35,000-60,000/person. 🍲 Description: Pho Thung Na Da Lat offers a unique dining experience set against the charming backdrop of Da Lat's lush countryside. Savor steaming bowls of traditional Vietnamese pho with rich, flavorful broth made from locally sourced ingredients in a cozy, rustic atmosphere.",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Ramen"
+      "Hải sản"
     ],
     "loai_khac": [],
     "gia_thue_tu": "",
@@ -43,7 +43,7 @@
     "video": "Pho Lau Bo Gia Lam.mp4",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Ramen"
+      "Hải sản"
     ],
     "loai_khac": []
   },
@@ -51,7 +51,7 @@
     "video": "Pho An Da Lat.mp4",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Ramen"
+      "Hải sản"
     ],
     "loai_khac": []
   },
@@ -91,7 +91,7 @@
     "mo_ta": "Banh uot long ga Trang Da Lat - Famous Chicken Wet Rice Paper 📍 Address: 15F Tang Bat Ho Street, Da Lat, Lam Dong, Vietnam. 💰 Price range: VND 30,000-55,000/person. 🍲 Description: Banh uot long ga Trang is a legendary culinary stop in Da Lat known for its unique combination of soft steamed rice paper, tender chicken, and flavorful chicken offal. Served with a sweet and sour fish sauce and fresh herbs, this comforting dish offers a distinctly local and unforgettable flavor. The cozy and bustling eatery is always packed with food lovers seeking an authentic taste of the misty city.",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Ramen"
+      "Hải sản"
     ],
     "loai_khac": [],
     "gia_thue_tu": "",
@@ -113,7 +113,7 @@
     "video": "Banh can Le Da Lat.mp4",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Ramen"
+      "Hải sản"
     ],
     "loai_khac": []
   },
@@ -121,7 +121,7 @@
     "video": "tiem nuong xom leo Da Lat.mp4",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Ramen"
+      "Hải sản"
     ],
     "loai_khac": []
   },
@@ -431,7 +431,7 @@
     "video": "May sushi take away dalat.mp4",
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
-      "Ramen"
+      "Hải sản"
     ],
     "loai_khac": []
   },
@@ -519,6 +519,180 @@
     "danh_muc": "Ăn",
     "loai_chi_tiet": [
       "Ramen"
+    ],
+    "loai_khac": []
+  },
+  "tiệm nướng và chill xóm lèo đà lạt.mp4": {
+    "video": "tiệm nướng và chill xóm lèo đà lạt.mp4",
+    "mo_ta": "Tiem Nuong & Chill Xom Leo - BBQ & Sunset View 📍 Address: 113 Huynh Tan Phat, Xuan Truong - Da Lat, Lam Dong 670000, Viet Nam. 💰 Price range: VND 100,000-300,000/person. 🍲 Description: Tiem Nuong & Chill Xom Leo offers a cozy outdoor dining experience where you can enjoy sizzling Vietnamese BBQ while taking in breathtaking sunset views over the valley. It is a popular, relaxing spot in Da Lat to chill with friends, listen to music, and watch the city lights twinkle at night.",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Nướng BBQ"
+    ],
+    "loai_khac": [],
+    "gia_thue_tu": "",
+    "gia_thue_don_vi": "/ngày",
+    "trong_tu_ngay": "",
+    "gia_tu": "100000",
+    "duong_dan_dat_cho": "",
+    "giam_gia": false,
+    "hashtag": [
+      "#XomLeo",
+      "#TiemNuongDaLat",
+      "#DaLatChill",
+      "#DaLatFood",
+      "#TravelVietnam"
+    ],
+    "dia_diem": "113 Huynh Tan Phat, Xuan Truong - Da Lat, Lam Dong 670000, Viet Nam"
+  },
+  "tiệm nướng này nọ đà lạt.mp4": {
+    "video": "tiệm nướng này nọ đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Nướng BBQ"
+    ],
+    "loai_khac": []
+  },
+  "quán nướng lơ -ghim đà lạt.mp4": {
+    "video": "quán nướng lơ -ghim đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Nướng BBQ"
+    ],
+    "loai_khac": []
+  },
+  "cút kít BBQ đà lạt.mp4": {
+    "video": "cút kít BBQ đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Nướng BBQ"
+    ],
+    "loai_khac": []
+  },
+  "Mộc BBQ đà lạt.mp4": {
+    "video": "Mộc BBQ đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Nướng BBQ"
+    ],
+    "loai_khac": []
+  },
+  "Khói BBQ đà lạt.mp4": {
+    "video": "Khói BBQ đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Nướng BBQ"
+    ],
+    "loai_khac": []
+  },
+  "Dốc nướng 90 đà lạt.mp4": {
+    "video": "Dốc nướng 90 đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Nướng BBQ"
+    ],
+    "loai_khac": []
+  },
+  "BBQ du mục grill Đà Lạt.mp4": {
+    "video": "BBQ du mục grill Đà Lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Nướng BBQ"
+    ],
+    "loai_khac": []
+  },
+  "BBQ Garden Đà Lạt.mp4": {
+    "video": "BBQ Garden Đà Lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Nướng BBQ"
+    ],
+    "loai_khac": []
+  },
+  "ốc ngon 49 đà lạt.mp4": {
+    "video": "ốc ngon 49 đà lạt.mp4",
+    "mo_ta": "Ốc Ngon Đà Lạt - Fresh Seafood & Snail Delicacies 📍 Address: 5 Pasteur, Xuan Huong - Da Lat, Lam Dong 02633, Viet Nam. 💰 Price range: VND 50,000-200,000/person. 🍲 Description: Oc Ngon Da Lat is a vibrant local spot known for its wide variety of fresh snails and seafood prepared with rich, flavorful Vietnamese sauces. The cozy and lively atmosphere makes it a perfect destination for friends and family to gather and enjoy a warm street-food style meal in the cool Da Lat weather.",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Hải sản"
+    ],
+    "loai_khac": [],
+    "gia_thue_tu": "",
+    "gia_thue_don_vi": "/ngày",
+    "trong_tu_ngay": "",
+    "gia_tu": "50000",
+    "duong_dan_dat_cho": "",
+    "giam_gia": false,
+    "hashtag": [
+      "#OcNgonDaLat",
+      "#DaLatFood",
+      "#DaLatEats",
+      "#VietnamStreetFood",
+      "#Tripcvn"
+    ],
+    "dia_diem": "5 Pasteur, Xuan Huong - Da Lat, Lam Dong 02633, Viet Nam"
+  },
+  "ốc bươu hảm đà lạt.mp4": {
+    "video": "ốc bươu hảm đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Hải sản"
+    ],
+    "loai_khac": []
+  },
+  "vua cua thn( hải sản tươi sống) đà lạt.mp4": {
+    "video": "vua cua thn( hải sản tươi sống) đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Hải sản"
+    ],
+    "loai_khac": []
+  },
+  "rau banchou nhà hàng lẩu hấp bào ngư đà lạt .mp4": {
+    "video": "rau banchou nhà hàng lẩu hấp bào ngư đà lạt .mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Hải sản"
+    ],
+    "loai_khac": []
+  },
+  "hải sản anh đức đà lạt.mp4": {
+    "video": "hải sản anh đức đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Hải sản"
+    ],
+    "loai_khac": []
+  },
+  "ghiền cua đà lạt.mp4": {
+    "video": "ghiền cua đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Hải sản"
+    ],
+    "loai_khac": []
+  },
+  "catty cua hấp and sốt đà lạt.mp4": {
+    "video": "catty cua hấp and sốt đà lạt.mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Hải sản"
+    ],
+    "loai_khac": []
+  },
+  "buffet ba sạch đà lạt .mp4": {
+    "video": "buffet ba sạch đà lạt .mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Hải sản"
+    ],
+    "loai_khac": []
+  },
+  "86 BEER garden đà lạt .mp4": {
+    "video": "86 BEER garden đà lạt .mp4",
+    "danh_muc": "Ăn",
+    "loai_chi_tiet": [
+      "Hải sản"
     ],
     "loai_khac": []
   }

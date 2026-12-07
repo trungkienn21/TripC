@@ -769,12 +769,90 @@ def step4_post(page, job, dry_run=False):
     if dry_run:
         print("  ... DRY RUN: dừng trước nút Đăng, không đăng thật.")
         return False
-    clicked = _click_text(page, ["Đăng & Kiếm Tcent", "Post & Earn Tcent"])
-    if not clicked:
+
+    post_button = None
+    clicked = None
+    for name in ("Đăng & Kiếm Tcent", "Post & Earn Tcent"):
+        candidate = page.get_by_role("button", name=name, exact=True).first
+        try:
+            if candidate.count() > 0 and candidate.is_visible():
+                post_button = candidate
+                clicked = name
+                break
+        except Exception:
+            continue
+    if post_button is None:
         raise RuntimeError("Không tìm thấy nút Đăng & Kiếm Tcent.")
-    print(f"  ... đã bấm {clicked}, chờ xác nhận ...")
-    page.wait_for_timeout(3000)
-    return True
+
+    api_success = False
+    api_failure = None
+    try:
+        with page.expect_response(
+            lambda response: (
+                response.request.method in ("POST", "PUT", "PATCH")
+                and "tripc.vn" in (response.url or "")
+            ),
+            timeout=10000,
+        ) as response_info:
+            post_button.scroll_into_view_if_needed(timeout=1500)
+            post_button.click()
+        response = response_info.value
+        status = response.status
+        print(f"  ... Tripc API response: HTTP {status}")
+        if 200 <= status < 400:
+            api_success = True
+        else:
+            api_failure = f"Tripc trả HTTP {status}"
+    except Exception as e:
+        if "Timeout" not in type(e).__name__ and "timeout" not in str(e).lower():
+            api_failure = str(e)
+    print(f"  ... đã bấm {clicked}, chờ xác nhận tối đa 10 giây ...")
+
+    deadline = time.time() + 10
+    success_patterns = (
+        "đăng thành công",
+        "đã đăng",
+        "bài viết đã",
+        "successfully posted",
+        "post published",
+        "published successfully",
+        "đã gửi",
+        "đang chờ kiểm duyệt",
+        "chờ duyệt",
+        "pending review",
+        "awaiting review",
+    )
+    while time.time() < deadline:
+        page.wait_for_timeout(500)
+        try:
+            body = (page.locator("body").inner_text(timeout=1500) or "").lower()
+        except Exception:
+            body = ""
+        if any(pattern in body for pattern in success_patterns):
+            print("  ... xác nhận Tripc: bài đăng đã thành công.")
+            return True
+        if "tripc-select/create" not in (page.url or ""):
+            print("  ... xác nhận Tripc: trình duyệt đã rời trang tạo.")
+            return True
+        try:
+            remaining_button = page.get_by_role(
+                "button",
+                name=re.compile(r"Đăng & Kiếm|Post & Earn", re.I),
+            ).first
+            if remaining_button.count() == 0 or not remaining_button.is_visible():
+                print("  ... xác nhận Tripc: nút Đăng đã biến mất.")
+                return True
+        except Exception:
+            pass
+        if api_success:
+            print("  ... xác nhận Tripc: API đăng bài trả thành công.")
+            return True
+
+    if api_failure:
+        raise RuntimeError(api_failure)
+    raise RuntimeError(
+        "Sau khi bấm Đăng, Tripc không trả xác nhận trong 10 giây "
+        "(có thể trang bị treo, popup/validation hoặc mạng chậm).")
 
 
 # ---------- chạy một video ----------
@@ -859,6 +937,7 @@ def main(argv):
     if not queue:
         print("Hàng đợi đang trống — không có video nào để đăng.")
         return 0
+    batch_total = len(queue)
     choices = load_choices()
     if not choices:
         print("[LỖI] Chưa có file lua-chon.json. Mở giao diện "
@@ -867,15 +946,18 @@ def main(argv):
     video_info = parse_video_list()
 
     jobs = []
+    skipped = []
     for name in queue:
         path = os.path.join(MP4_DIR, name)
         if not os.path.isfile(path):
             print(f"[LỖI] Không tìm thấy file video: {path} — bỏ qua.")
+            skipped.append((name, "khong_tim_thay_file"))
             continue
         job = merge_job(name, choices, video_info)
         if job is None:
             print(f"[LỖI] Video {name} chưa chọn danh mục trong giao diện "
                   "— bỏ qua.")
+            skipped.append((name, "chua_chon_danh_muc"))
             continue
         jobs.append(job)
     if not jobs:
@@ -883,10 +965,16 @@ def main(argv):
         return 1
     if one_only:
         jobs = jobs[:1]
-    print(f"Chuẩn bị đăng {len(jobs)} video"
+    print(f"Chuẩn bị đăng {len(jobs)} video trong batch {batch_total}"
           + (" (DRY RUN — không đăng thật)" if dry_run else ""))
+    if len(skipped):
+        print(f"  ... Chờ kiểm tra trước batch: bỏ qua {len(skipped)} video.")
+        for name, reason in skipped:
+            print(f"  ... Bỏ qua {name}: {reason}")
 
     failures = 0
+    posted_count = 0
+    failed_count = 0
     if "--close-chrome" in argv:
         print("  ... (lưu ý) tool dùng profile riêng nên không cần "
               "đóng Chrome cá nhân (--close-chrome).", flush=True)
@@ -903,10 +991,12 @@ def main(argv):
                     posted = upload_one(page, job, dry_run=dry_run)
                     if posted:
                         remove_from_queue(job["video"])
+                        posted_count += 1
                         failures = 0
                     else:
                         failures = 0  # dry-run không tính là lỗi
                 except Exception as e:
+                    failed_count += 1
                     failures += 1
                     print(f"[LỖI] {job['video']}: {e}")
                     shot = os.path.join(
@@ -929,7 +1019,16 @@ def main(argv):
                 browser.close()
             except Exception:
                 pass
-    print("Hoàn tất.")
+    if dry_run:
+        print("Hoàn tất DRY RUN.")
+    else:
+        print(
+            f"Hoàn tất batch {batch_total}: đăng thành công "
+            f"{posted_count}; lỗi {failed_count}; bỏ qua trước khi chạy "
+            f"{len(skipped)}."
+        )
+        for name, reason in skipped:
+            print(f"  ... Bỏ qua {name}: {reason}")
     return 0
 
 

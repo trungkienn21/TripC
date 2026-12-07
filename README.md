@@ -1,14 +1,15 @@
 # TripC Auto-Upload Tool
 
-Bộ công cụ hỗ trợ **tra cứu thông tin địa điểm tự động bằng Gemini**, **chọn danh mục/chi tiết qua giao diện desktop** và **tự động đăng video hàng loạt lên [Tripc.vn](https://tripc.vn/tripc-select/create)**.
+Bộ công cụ hỗ trợ **tải video TikTok hàng loạt về thư mục `MP4/`**, **tra cứu địa điểm Google Maps + viết mô tả bằng Gemini**, **chọn danh mục/chi tiết qua giao diện desktop** và **tự động đăng video lên [Tripc.vn](https://tripc.vn/tripc-select/create)**.
 
 ---
 
 ## 1. Luồng hoạt động tổng quan
 
 ```text
-  [1] Copy video vào thư mục MP4/ (đặt tên file = tên quán / địa điểm)
-         │
+  [1] Điền link TikTok + tên quán vào links.txt -> python tai-video.py
+         │  -> Tải video không logo (.mp4) vào MP4/ với tên = <Tên quán>.mp4
+         │  -> Ghi lịch sử vào links-da-tai.txt & tự xóa dòng đã xử lí khỏi links.txt
          ▼
   [2] python gemini.py
          │  -> Tra cứu địa chỉ thật trên Google Maps (Playwright chạy ẩn)
@@ -30,7 +31,11 @@ Bộ công cụ hỗ trợ **tra cứu thông tin địa điểm tự động b�
 
 | File / Thư mục | Chức năng |
 | --- | --- |
-| `MP4/` | Thư mục chứa các file `.mp4` cần đăng. **Tên file nên đặt theo đúng tên quán/địa điểm** để `gemini.py` tra cứu chính xác. |
+| `MP4/` | Thư mục chứa các file `.mp4` cần đăng. **Tên file phải là tên quán/địa điểm** để `gemini.py` tra cứu chính xác. |
+| `tai-video.py` | Tải video TikTok không logo từ `links.txt` bằng `yt-dlp` vào `MP4/` và đổi tên thành `<Tên quán>.mp4`. |
+| `links.txt` | Danh sách đầu vào cho `tai-video.py`, mỗi dòng dạng `<link TikTok> \| <Tên quán>` (UTF-8). |
+| `links-da-tai.txt` | Nhật ký các video đã tải xong (kèm thời lượng, dung lượng MB) hoặc đã bỏ qua (`đã có sẵn`, `bài ảnh`, `trùng link`). |
+| `loi-tai-video.log` | Nhật ký các link tải bị lỗi (các dòng lỗi được giữ nguyên trong `links.txt` để chạy lại). |
 | `gemini.py` | Tra cứu địa chỉ thật trên Google Maps (qua Playwright chạy ẩn), rồi gọi Gemini API viết mô tả tiếng Anh, giá thấp nhất và 4–5 hashtag. |
 | `gemini_key.txt` | File chứa Gemini API Key (1 dòng duy nhất, tự tạo trên từng máy; đã được `.gitignore` loại trừ). |
 | `tripc_tool_ui.py` | Giao diện Tkinter tái hiện Bước 3/4 của TripC để bạn chọn danh mục, loại chi tiết, chỉnh sửa và lưu vào `lua-chon.json`. |
@@ -72,9 +77,9 @@ Bộ công cụ hỗ trợ **tra cứu thông tin địa điểm tự động b�
      source .venv/bin/activate
      ```
 
-3. **Cài thư viện `playwright`**
+3. **Cài thư viện `playwright` và `yt-dlp`**
    ```bash
-   pip install playwright
+   pip install playwright yt-dlp
    ```
    *(Chỉ cần chạy thêm lệnh dưới đây **nếu máy chưa cài Google Chrome** để dùng Chromium đi kèm của Playwright:)*
    ```bash
@@ -88,13 +93,35 @@ Bộ công cụ hỗ trợ **tra cứu thông tin địa điểm tự động b�
 
 ## 4. Hướng dẫn sử dụng chi tiết
 
-### Bước 1: Chuẩn bị video
-Copy các file `.mp4` vào thư mục `MP4/`.
-- Đặt tên file theo tên quán/địa điểm, ví dụ:
-  - `Banh uot long ga Trang Da Lat.mp4`
-  - `Banh can Le Da Lat.mp4`
+### Bước 1: Tải video TikTok về `MP4/` (`tai-video.py`) hoặc copy video thủ công
 
-*(Nếu để video ở thư mục khác, bạn có thể đặt biến môi trường `TRIPC_MP4_DIR` trỏ tới thư mục đó.)*
+**Cách A — Tải tự động từ link TikTok:**
+1. Tạo file `links.txt` (UTF-8) trong thư mục gốc `TripC/` (nếu chưa có, chạy `python tai-video.py` lần đầu để tool tự tạo file mẫu).
+2. Điền mỗi dòng 1 video theo định dạng `<link TikTok> | <Tên quán>` (hỗ trợ cả link rút gọn `vm.tiktok.com/...`, giữ nguyên dấu tiếng Việt; dòng trống và dòng bắt đầu bằng `#` được bỏ qua):
+   ```text
+   https://www.tiktok.com/@pho.126.dalat/video/7673783279438269717 | Phở 126
+   https://www.tiktok.com/@anchoicungzizi/video/7523872051724291346 | Phở Hiếu
+   ```
+3. Chạy thử xem trước rồi tải thật:
+   ```bash
+   # Xem trước sẽ tải những video nào (không tải thật, không sửa file)
+   python tai-video.py --dry-run
+
+   # Tải toàn bộ danh sách trong links.txt
+   python tai-video.py
+
+   # Chỉ tải 1 quán cụ thể (khớp tên, không phân biệt hoa/thường)
+   python tai-video.py --one "Phở 126"
+
+   # Dùng file link khác hoặc thư mục gốc khác
+   python tai-video.py --file ds.txt --dir K:\TripC
+   ```
+   - Video tải xong (không logo, `.mp4`) được đổi tên thành `MP4\<Tên quán>.mp4`, xóa dòng khỏi `links.txt` (ghi nguyên tử) và ghi thời lượng (giây) + dung lượng (MB) vào `links-da-tai.txt`.
+   - Tự bỏ qua bài ảnh (`/photo/`), file đã có sẵn và link trùng nhau; nghỉ `2.5s` giữa các lần tải và tự dừng nếu lỗi 3 lần liên tiếp.
+
+**Cách B — Copy thủ công:** Copy trực tiếp các file `.mp4` vào thư mục `MP4/`, đặt tên file theo tên quán/địa điểm (vd `Banh uot long ga Trang Da Lat.mp4`, `Banh can Le Da Lat.mp4`).
+
+*(Nếu để video ở thư mục khác khi chạy `gemini.py`/`uploader.py`, có thể đặt biến môi trường `TRIPC_MP4_DIR`.)*
 
 ---
 
@@ -191,13 +218,21 @@ python uploader.py --video "Banh uot long ga Trang Da Lat.mp4"
 
 | Biến môi trường | Tác dụng |
 | --- | --- |
-| `TRIPC_MP4_DIR` | Đường dẫn thư mục chứa video `.mp4` (mặc định dùng `./MP4` cạnh script). |
+| `TRIPC_DIR` | Thư mục gốc cho `tai-video.py` (mặc định là thư mục chứa script / `K:\TripC`). |
+| `TRIPC_MP4_DIR` | Đường dẫn thư mục chứa video `.mp4` cho `gemini.py` và `uploader.py` (mặc định `./MP4`). |
 | `TRIPC_CHROME_PROFILE` | Đường dẫn thư mục profile trình duyệt riêng (mặc định `~/.tripc-chrome-profile`). |
 | `TRIPC_CHROME_EXE` | Đường dẫn trực tiếp tới file chạy Google Chrome nếu cài ở vị trí đặc biệt. |
 
 ---
 
 ## 6. Xử lý lỗi thường gặp
+
+- **Lỗi tải TikTok (`Unsupported URL`, không lấy được dữ liệu)**
+  - **Nguyên nhân:** TikTok mới đổi cấu trúc trang hoặc phiên bản `yt-dlp` đã cũ.
+  - **Cách xử lý:** Cập nhật `yt-dlp` lên bản mới nhất rồi chạy lại (các dòng lỗi vẫn còn nguyên trong `links.txt`):
+    ```bash
+    pip install -U yt-dlp
+    ```
 
 - **Lỗi `Failed to create a ProcessSingleton for your profile directory`**
   - **Nguyên nhân:** Cửa sổ Chrome của tool (`~/.tripc-chrome-profile`) từ lần chạy trước (hoặc từ `--login`) vẫn đang mở.

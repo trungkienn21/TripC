@@ -2,9 +2,27 @@
 
 Một file liệt kê hết các video, mỗi video có địa điểm, mô tả và hashtag. Tool đọc file này để lấy địa điểm, mô tả và hashtag cho từng video khi up.
 
-Quy tắc: tên file video là tên của tiệm (chủ nhân đổi tên khi download). Gemini tra cứu theo tên tiệm để tìm địa chỉ và viết mô tả bằng tiếng Anh theo form: tên tiệm – tagline, 📍 Address, 💰 Price range, 🍲 Description. Hashtag: 4–5 hashtag tiếng Anh phù hợp với video, do Gemini chọn. Giá tiền lấy từ mô tả để điền ô "Giá từ".
+Quy tắc: tên file video là tên của tiệm (chủ nhân đổi tên khi download). Gemini tra cứu theo tên tiệm để tìm địa chỉ và viết mô tả theo form: tên tiệm – tagline, 📍 Address, 💰 Price range, 🍲 Description. Địa chỉ ghi bằng tiếng Việt không dấu; mô tả và nội dung tiếng Anh. Hashtag: 4–5 hashtag tiếng Anh phù hợp với video, do Gemini chọn. Giá tiền lấy từ mô tả để điền ô "Giá từ".
 
 Định dạng: mỗi video một mục, tên mục là tên file video, bên dưới ghi địa điểm, mô tả và hashtag.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -409,4 +427,130 @@ Quy tắc: tên file video là tên của tiệm (chủ nhân đổi tên khi do
 - Địa điểm: 16 Đường Ánh Sáng, Xuân Hương - Đà Lạt, Lâm Đồng 66122, Vietnam
 - Mô tả: Yatai Douro Ramen Đà Lạt - Japanese Ramen Street Food 📍 Address: 16 Đường Ánh Sáng, Xuân Hương - Đà Lạt, Lâm Đồng 66122, Vietnam. 💰 Price range: VND 50,000-150,000/person. 🍲 Description: Experience an authentic Japanese street food vibe right in the heart of Da Lat at Yatai Douro Ramen. Enjoy a cozy, atmospheric setting while savoring bowls of rich, flavorful ramen and classic Japanese side dishes.
 - Hashtag: #YataiDouroRamen, #RamenDalat, #DalatFood, #DiscoverDalat, #Tripc
+- Giá từ: 50000
+
+## BBQ Garden Đà Lạt.mp4
+
+- Địa điểm: 21 D. Hoang Dieu, Cam Ly - Da Lat, Lam Dong, Viet Nam
+- Mô tả: BBQ Garden Da Lat - BUFFET nuong lau Da Lat 📍 Address: 21 D. Hoang Dieu, Cam Ly - Da Lat, Lam Dong, Viet Nam. 💰 Price range: VND 150,000-300,000/person. 🍲 Description: BBQ Garden Da Lat offers a cozy and vibrant atmosphere perfect for enjoying delicious grilled meats and hotpot in the cool weather. Guests can indulge in a wide variety of fresh marinated ingredients and seafood, making it an ideal spot for gatherings with friends and family.
+- Hashtag: #BBQGardenDaLat, #DaLatFood, #DaLatBBQ, #DiscoverDaLat, #Tripc
+- Giá từ: 150000
+
+## BBQ du mục grill Đà Lạt.mp4
+
+- Địa điểm: 27A D. Ngo Thi Sy, Xuan Huong - Da Lat, Lam Dong 66122, Viet Nam
+- Mô tả: Du Muc Grill & Coffee - Nomad BBQ & Chill in Da Lat 📍 Address: 27A D. Ngo Thi Sy, Xuan Huong - Da Lat, Lam Dong 66122, Viet Nam. 💰 Price range: VND 150,000-300,000/person. 🍲 Description: Du Muc Grill & Coffee offers a cozy nomadic-style dining experience in the chilly weather of Da Lat. Guests can enjoy delicious grilled dishes and hotpot while taking in the relaxing, rustic atmosphere surrounded by pine-scented air.
+- Hashtag: #DuMucGrill, #DaLatBBQ, #DaLatTravel, #Tripcvn, #DaLatFood
+- Giá từ: 150000
+
+## Dốc nướng 90 đà lạt.mp4
+
+- Địa điểm: 13/5 Duong Nha Chung, Xuan Huong - Da Lat, Lam Dong 66000, Viet Nam
+- Mô tả: Doc Nuong 90 Da Lat - Rooftop BBQ & Chill 📍 Address: 13/5 Duong Nha Chung, Xuan Huong - Da Lat, Lam Dong 66000, Viet Nam. 💰 Price range: VND 50,000-250,000/person. 🍲 Description: Doc Nuong 90 Da Lat offers a cozy and breezy rooftop setting to enjoy delicious charcoal-grilled dishes while taking in the charming city views. It is a popular spot for friends and couples to gather over warm food in the cool mountain weather.
+- Hashtag: #DocNuong90, #DaLatFood, #DaLatBBQ, #VisitDaLat, #Tripcvn
+- Giá từ: 50000
+
+## Khói BBQ đà lạt.mp4
+
+- Địa điểm: 178 Duong Bui Thi Xuan, Xuan Huong - Da Lat, Lam Dong, Viet Nam
+- Mô tả: Quán Lẩu Nướng Khói BBQ Đà Lạt - Cozy Hotpot & Grill 📍 Address: 178 Duong Bui Thi Xuan, Xuan Huong - Da Lat, Lam Dong, Viet Nam. 💰 Price range: VND 100,000-300,000/person. 🍲 Description: Quán Lẩu Nướng Khói BBQ in Da Lat offers a cozy and inviting atmosphere perfect for the chilly mountain weather. Enjoy a variety of delicious grilled meats and steaming hotpots with friends and family in the heart of the city.
+- Hashtag: #KhoiBBQ, #DaLatFood, #DaLatTravel, #BBQTime, #Tripcvn
+- Giá từ: 100000
+
+## Mộc BBQ đà lạt.mp4
+
+- Địa điểm: Duong Dong Da/Hem 59 Dong Da, Xuan Huong - Da Lat, Lam Dong, Viet Nam
+- Mô tả: Mộc Quán BBQ - Cozy Mountain BBQ in Da Lat 📍 Address: Duong Dong Da/Hem 59 Dong Da, Xuan Huong - Da Lat, Lam Dong, Viet Nam. 💰 Price range: VND 100,000-300,000/person. 🍲 Description: Mộc Quán BBQ offers a cozy and rustic dining atmosphere, perfect for enjoying delicious grilled meats in the cool weather of Da Lat. Savor flavorful marinated specialties while taking in the charming hillside views.
+- Hashtag: #MocQuanBBQ, #DaLatFood, #DaLatTravel, #BBQTime, #Tripcvn
+- Giá từ: 100000
+
+## cút kít BBQ đà lạt.mp4
+
+- Địa điểm: 222 Duong Mai Anh Dao, Lam Vien - Da Lat, Lam Dong 66106, Viet Nam
+- Mô tả: Cut Kit - Da Lat Buffet BBQ 📍 Address: 222 Duong Mai Anh Dao, Lam Vien - Da Lat, Lam Dong 66106, Viet Nam. 💰 Price range: VND 150,000-300,000/person. 🍲 Description: Cut Kit - Da Lat Buffet BBQ offers a cozy and vibrant dining experience nestled in the chilly weather of Da Lat. Enjoy a wide selection of delicious grilled meats and fresh ingredients cooked right at your table. It is the perfect spot for friends and family to gather and warm up over a hearty barbecue feast.
+- Hashtag: #CutKitDaLat, #DaLatBBQ, #DaLatFood, #Tripcvn, #DaLatTravel
+- Giá từ: 150000
+
+## quán nướng lơ -ghim đà lạt.mp4
+
+- Địa điểm: 38 Duong Vo Truong Toan, Lam Vien - Da Lat, Lam Dong, Viet Nam
+- Mô tả: Quán nướng Lơ-ghim Grill & Chill Đà Lạt 📍 Address: 38 Duong Vo Truong Toan, Lam Vien - Da Lat, Lam Dong, Viet Nam. 💰 Price range: VND 100,000-300,000/person. 🍲 Description: Quán nướng Lơ-ghim Grill & Chill Đà Lạt offers a cozy and relaxing atmosphere surrounded by the cool mountain air. Enjoy a variety of delicious grilled specialties expertly prepared to keep you warm in the chilly weather.
+- Hashtag: #LoghimGrill, #DaLatFood, #DaLatTravel, #BBQDaLat, #Tripcvn
+- Giá từ: 100000
+
+## tiệm nướng này nọ đà lạt.mp4
+
+- Địa điểm: 8/9/10, Nguyen Du, Lam Vien - Da Lat, Lam Dong 66111, Viet Nam
+- Mô tả: Tiệm Nướng Này Nọ - Cozy BBQ Spot in Da Lat 📍 Address: 8/9/10, Nguyen Du, Lam Vien - Da Lat, Lam Dong 66111, Viet Nam. 💰 Price range: VND 100,000-300,000/person. 🍲 Description: Tiệm Nướng Này Nọ is a cozy and charming barbecue spot nestled in the misty hills of Da Lat. It offers a wonderful open-air dining experience featuring delicious grilled meats and local specialties, perfect for gathering with friends in the cool evening weather.
+- Hashtag: #TiemNuongNayNo, #DaLatFood, #DaLatTravel, #BBQTime, #TripcVN
+- Giá từ: 100000
+
+## tiệm nướng và chill xóm lèo đà lạt.mp4
+
+- Địa điểm: 113 Huynh Tan Phat, Xuan Truong - Da Lat, Lam Dong 670000, Viet Nam
+- Mô tả: Tiem Nuong & Chill Xom Leo - BBQ & Sunset View 📍 Address: 113 Huynh Tan Phat, Xuan Truong - Da Lat, Lam Dong 670000, Viet Nam. 💰 Price range: VND 100,000-300,000/person. 🍲 Description: Tiem Nuong & Chill Xom Leo offers a cozy outdoor dining experience where you can enjoy sizzling Vietnamese BBQ while taking in breathtaking sunset views over the valley. It is a popular, relaxing spot in Da Lat to chill with friends, listen to music, and watch the city lights twinkle at night.
+- Hashtag: #XomLeo, #TiemNuongDaLat, #DaLatChill, #DaLatFood, #TravelVietnam
+- Giá từ: 100000
+
+## 86 BEER garden đà lạt .mp4
+
+- Địa điểm: 5 D. Huynh Thuc Khang, Xuan Huong - Da Lat, Lam Dong 670000, Viet Nam
+- Mô tả: 86 GARDEN - Beer Garden & Chill Space in Da Lat 📍 Address: 5 D. Huynh Thuc Khang, Xuan Huong - Da Lat, Lam Dong 670000, Viet Nam. 💰 Price range: VND 100,000-300,000/person. 🍲 Description: 86 GARDEN in Da Lat offers a vibrant and cozy atmosphere, perfect for hanging out with friends over cold drinks and delicious bites. Enjoy the cool mountain breeze while relaxing in a stylish outdoor and indoor setting with great music.
+- Hashtag: #86Garden, #DaLatBeerGarden, #DaLatNightlife, #ExploreDaLat, #Tripc
+- Giá từ: 100000
+
+## buffet ba sạch đà lạt .mp4
+
+- Địa điểm: 21 D. Hoang Dieu, Cam Ly - Da Lat, Lam Dong, Viet Nam
+- Mô tả: BBQ Garden Da Lat - Buffet Nuong Lau Da Lat 📍 Address: 21 D. Hoang Dieu, Cam Ly - Da Lat, Lam Dong, Viet Nam. 💰 Price range: VND 150,000-300,000/person. 🍲 Description: BBQ Garden Da Lat offers a delightful outdoor dining experience with a wide variety of grilled meats and hotpot. The cozy and lively atmosphere makes it a perfect spot to enjoy a warm meal in the chilly weather of Da Lat.
+- Hashtag: #DaLat, #BuffetDaLat, #BBQGardenDaLat, #DaLatFood, #TravelDaLat
+- Giá từ: 150000
+
+## catty cua hấp and sốt đà lạt.mp4
+
+- Địa điểm: 26 To Hien Thanh, An Hai, Da Nang 550000, Viet Nam
+- Mô tả: Mộc quán Seafood Đà Nẵng - Fresh Seafood & Specialties 📍 Address: 26 To Hien Thanh, An Hai, Da Nang 550000, Viet Nam. 💰 Price range: VND 150,000-500,000/person. 🍲 Description: Mộc quán Seafood Đà Nẵng is a vibrant local dining spot known for its fresh catches and flavorful seafood dishes. Visitors can enjoy signature specialties like steamed crab and unique regional sauces in a lively, welcoming atmosphere.
+- Hashtag: #MoquanSeafood, #DaNangFood, #DaNangSeafood, #VietnamTravel, #Foodie
+- Giá từ: 150000
+
+## ghiền cua đà lạt.mp4
+
+- Địa điểm: 192 Duong Nguyen Tu Luc, Lam Vien - Da Lat, Lam Dong, Viet Nam
+- Mô tả: Ghien Cua - Da Lat Crab Specialties 📍 Address: 192 Duong Nguyen Tu Luc, Lam Vien - Da Lat, Lam Dong, Viet Nam. 💰 Price range: VND 50,000-200,000/person. 🍲 Description: Ghien Cua in Da Lat is a cozy spot famous for its rich and flavorful crab dishes. Visitors can enjoy a variety of comforting seafood preparations in a warm, welcoming atmosphere perfect for chilly weather in the highlands.
+- Hashtag: #GhienCuaDaLat, #DaLatFood, #DaLatEats, #VietnameseCuisine, #DaLatTravel
+- Giá từ: 50000
+
+## hải sản anh đức đà lạt.mp4
+
+- Địa điểm: 42F, D. Tran Phu/hem D. Thien Thanh, Xuan Huong - Da Lat, Lam Dong, Viet Nam
+- Mô tả: Hai San Anh Duc - Fresh Seafood in Da Lat 📍 Address: 42F, D. Tran Phu/hem D. Thien Thanh, Xuan Huong - Da Lat, Lam Dong, Viet Nam. 💰 Price range: VND 100,000-300,000/person. 🍲 Description: Hai San Anh Duc is a popular spot in Da Lat offering a wide variety of fresh seafood dishes prepared with delicious local flavors. Guests can enjoy a vibrant atmosphere while savoring flavorful hotpots, grilled items, and seafood specialties. It is an ideal destination for seafood lovers visiting the cool mountain city.
+- Hashtag: #HaiSanAnhDuc, #DaLatFood, #DaLatSeafood, #Tripcvn, #ExploreDaLat
+- Giá từ: 100000
+
+## rau banchou nhà hàng lẩu hấp bào ngư đà lạt .mp4
+
+- Địa điểm: 18 Pasteur, Xuan Huong - Da Lat, Lam Dong 66115, Viet Nam
+- Mô tả: Rau Banchou Pasteur - Lau Hap Bao Ngu 📍 Address: 18 Pasteur, Xuan Huong - Da Lat, Lam Dong 66115, Viet Nam. 💰 Price range: VND 150,000-500,000/person. 🍲 Description: Experience a unique dining experience in Da Lat featuring fresh abalone hotpot and steamed dishes. Enjoy the cozy ambiance while tasting signature dishes made with high-quality ingredients and fresh local vegetables.
+- Hashtag: #RauBanchou, #DaLatFood, #AbaloneHotpot, #DaLatTravel, #Tripcvn
+- Giá từ: 150000
+
+## vua cua thn( hải sản tươi sống) đà lạt.mp4
+
+- Địa điểm: 36 D. Mac Dinh Chi, Xuan Huong - Da Lat, Lam Dong 700000, Viet Nam
+- Mô tả: VUA CUA THN - Cua Ca Mau Giua Da Lat 📍 Address: 36 D. Mac Dinh Chi, Xuan Huong - Da Lat, Lam Dong 700000, Viet Nam. 💰 Price range: VND 150,000-500,000/person. 🍲 Description: Experience fresh Ca Mau crabs and live seafood right in the cool mountain climate of Da Lat. The restaurant offers a cozy atmosphere and delicious dishes prepared with flavorful local and regional recipes. It is an ideal spot for seafood lovers looking for a unique dining experience in the highlands.
+- Hashtag: #VuaCuaDaLat, #DaLatSeafood, #CuaCaMau, #DaLatFood, #TripcVn
+- Giá từ: 150000
+
+## ốc bươu hảm đà lạt.mp4
+
+- Địa điểm: 1/1 Phan Dinh Phung, Xuan Huong - Da Lat, Lam Dong, Viet Nam
+- Mô tả: Oc Buu Hem - Iconic Stuffed Snails in Da Lat 📍 Address: 1/1 Phan Dinh Phung, Xuan Huong - Da Lat, Lam Dong, Viet Nam. 💰 Price range: VND 50,000-150,000/person. 🍲 Description: Nestled in a cozy alleyway in Da Lat, Oc Buu Hem is famous for its signature steamed stuffed snails with pork and aromatic ginger fish sauce. The vibrant, street-side atmosphere makes it a must-visit spot to warm up in the cool mountain weather.
+- Hashtag: #OcBuuHem, #DaLatFood, #DaLatEats, #VietnameseSnails, #TripcVN
+- Giá từ: 50000
+
+## ốc ngon 49 đà lạt.mp4
+
+- Địa điểm: 5 Pasteur, Xuan Huong - Da Lat, Lam Dong 02633, Viet Nam
+- Mô tả: Ốc Ngon Đà Lạt - Fresh Seafood & Snail Delicacies 📍 Address: 5 Pasteur, Xuan Huong - Da Lat, Lam Dong 02633, Viet Nam. 💰 Price range: VND 50,000-200,000/person. 🍲 Description: Oc Ngon Da Lat is a vibrant local spot known for its wide variety of fresh snails and seafood prepared with rich, flavorful Vietnamese sauces. The cozy and lively atmosphere makes it a perfect destination for friends and family to gather and enjoy a warm street-food style meal in the cool Da Lat weather.
+- Hashtag: #OcNgonDaLat, #DaLatFood, #DaLatEats, #VietnamStreetFood, #Tripcvn
 - Giá từ: 50000

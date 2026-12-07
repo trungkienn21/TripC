@@ -8,6 +8,27 @@ Quy tắc: tool lấy video theo thứ tự trong file này để đăng; đăng
 
 ## Video chờ đăng
 
+- ốc ngon 49 đà lạt.mp4
+
+- ốc bươu hảm đà lạt.mp4
+
+- vua cua thn( hải sản tươi sống) đà lạt.mp4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

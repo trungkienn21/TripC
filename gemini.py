@@ -25,6 +25,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -70,13 +71,15 @@ no extra text) with these keys:
 {{
   "found": true,
   "shop_name": "Full shop name - short tagline (e.g. YAM - ChiangMai in DaLat - Thai Restaurant)",
-  "address": "Full street address in English (e.g. 286 Hai Ba Trung Street, Da Lat, Lam Dong, Vietnam)",
+  "address": "Full address in Vietnamese, without diacritics (e.g. 286 Duong Hai Ba Trung, Da Lat, Lam Dong, Viet Nam)",
   "price_range": "Price range in VND, e.g. VND 49,000-399,000/person (menu price range). Empty string if unknown.",
   "description": "2-3 sentences in English about the place: atmosphere, cuisine or specialties.",
   "hashtags": ["#Tag1", "#Tag2", "#Tag3", "#Tag4", "#Tag5"]
 }}
 Rules: 4-5 short English hashtags, no spaces inside a hashtag. Never invent
 an address; if unsure about the address, set "found" to false.
+Write the description only in English. Write the address in Vietnamese
+without any diacritics or accented letters (ASCII/no dấu).
 Address rule (important): the address MUST include a street number (house
 number), e.g. "286 Hai Ba Trung Street, Da Lat". If you cannot find an
 address with a street number, set "found" to false — never return a vague
@@ -100,10 +103,34 @@ Reply ONLY with a JSON object (no markdown fences, no extra text) with these key
 }}
 Rules:
 - Keep the verified address accurate (do not invent or change the street number or street name).
+- Write the address in Vietnamese without diacritics (ASCII/no dấu). The verified address may
+  already be normalized below; do not restore accents.
+- Write the description only in English.
 - 4-5 short English hashtags, no spaces inside a hashtag.
 """
 
 EMPTY = "(chưa có)"
+
+
+def normalize_address(address):
+    """Chuyen dia chi sang tieng Viet khong dau, giu so nha va ten duong."""
+    text = unicodedata.normalize("NFD", address or "")
+    text = "".join(ch for ch in text if unicodedata.category(ch) != "Mn")
+    text = text.replace("Đ", "D").replace("đ", "d")
+
+    replacements = (
+        (r"\bStreet\b", "Duong"),
+        (r"\bRoad\b", "Duong"),
+        (r"\bWard\b", "Phuong"),
+        (r"\bDistrict\b", "Huyen"),
+        (r"\bCity\b", "Thanh pho"),
+        (r"\bProvince\b", "Tinh"),
+        (r"\bCommune\b", "Xa"),
+        (r"\bVietnam\b", "Viet Nam"),
+    )
+    for pattern, replacement in replacements:
+        text = re.sub(pattern, replacement, text, flags=re.I)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 # ---------- tra địa chỉ từ Google Maps ----------
@@ -136,7 +163,7 @@ class MapsLookup:
             self._pw = sync_playwright().start()
             launch_args = [
                 "--disable-blink-features=AutomationControlled",
-                "--lang=en-US",
+                "--lang=vi-VN",
             ]
             for kwargs in (
                 {"channel": "chrome", "headless": True, "args": launch_args},
@@ -152,7 +179,7 @@ class MapsLookup:
                 self.close()
                 return None
             self._context = self._browser.new_context(
-                locale="en-US",
+                locale="vi-VN",
                 viewport={"width": 1280, "height": 900},
             )
             self._page = self._context.new_page()
@@ -207,6 +234,7 @@ class MapsLookup:
                 pass
         if not address:
             return None
+        address = normalize_address(address)
 
         name = ""
         for sel in ("h1.DUwDvf", "div[role='main'] h1"):
@@ -229,7 +257,7 @@ class MapsLookup:
             return None
 
         url = ("https://www.google.com/maps/search/"
-               f"{urllib.parse.quote_plus(shop_name)}?hl=en")
+               f"{urllib.parse.quote_plus(shop_name)}?hl=vi")
         try:
             page.goto(url, wait_until="domcontentloaded", timeout=20000)
         except Exception:
@@ -393,7 +421,7 @@ def extract_lowest_price(text):
 def format_mo_ta(info):
     """Gộp kết quả Gemini thành một dòng mô tả theo form đã chốt."""
     parts = [info.get("shop_name", "").strip()]
-    address = info.get("address", "").strip()
+    address = normalize_address(info.get("address", "").strip())
     if address:
         parts.append(f"📍 Address: {address}.")
     price = info.get("price_range", "").strip()
@@ -494,7 +522,7 @@ def update_video_entry(name, info):
                          "gia_tu": ""}
         order.append(name)
     entry = entries[name]
-    entry["dia_diem"] = info.get("address", "").strip()
+    entry["dia_diem"] = normalize_address(info.get("address", "").strip())
     entry["mo_ta"] = format_mo_ta(info)
     tags = [t if t.startswith("#") else "#" + t
             for t in (info.get("hashtags") or [])]
@@ -584,9 +612,11 @@ def process_one(api_key, name, force=False, maps_lookup=None):
             print("  ... Google Maps không tìm thấy địa chỉ, thử hỏi Gemini ...")
 
     info = call_gemini(api_key, shop, maps_info=maps_info)
+    if info.get("address"):
+        info["address"] = normalize_address(info["address"])
     if maps_info and maps_info.get("address"):
         info["found"] = True
-        info["address"] = maps_info["address"]
+        info["address"] = normalize_address(maps_info["address"])
     elif not info.get("found", True):
         ensure_video_entry(name)
         ensure_in_queue(name)
